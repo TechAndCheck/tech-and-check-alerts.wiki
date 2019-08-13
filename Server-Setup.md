@@ -2,14 +2,14 @@ Record of the steps I took setting up the app to run on the dev EC2 instance.
 
 ```bash
 # Attach and mount a data directory at `/data`
-## Not putting the commands here; just follow these instructions:
-## https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+# Follow these instructions:
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
 
 # Update package index
 sudo apt update
 
 # Install nvm
-## https://github.com/nvm-sh/nvm#install--update-script
+## Reference: https://github.com/nvm-sh/nvm#install--update-script
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
 
 # Install node
@@ -23,7 +23,7 @@ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/source
 sudo apt-get update && sudo apt-get install --no-install-recommends yarn
 
 # Install/setup Postgres
-## https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04
+## Reference: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04
 ## 1. Install
 sudo apt install postgresql postgresql-contrib
 ## 2. Create user (I went with `techychecky`)
@@ -36,8 +36,12 @@ sudo -u postgres createdb techandcheckalerts
 sudo -u postgres psql
 ### postgres=# GRANT ALL PRIVILEGES ON DATABASE techandcheckalerts TO techychecky;
 
+# Configure Postgres to use `/data` storage
+# Follow these instructions:
+# https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-18-04
+
 # Install/setup Redis
-## https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-18-04
+## Reference: https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-18-04
 sudo apt install redis-server
 ## Secure Redis
 sudo vim /etc/redis/redis.conf
