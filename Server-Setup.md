@@ -1,6 +1,10 @@
 Record of the steps I took setting up the app to run on the dev EC2 instance.
 
 ```bash
+# Attach and mount a data directory at `/data`
+## Not putting the commands here; just follow these instructions:
+## https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+
 # Update package index
 sudo apt update
 
