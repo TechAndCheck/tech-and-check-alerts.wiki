@@ -8,11 +8,11 @@ Record of the steps I took setting up the app to run on the dev EC2 instance.
 # Update package index
 sudo apt update
 
-# Install nvm
+# Install nvm [DEV ONLY]
 ## Reference: https://github.com/nvm-sh/nvm#install--update-script
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
 
-# Install node
+# Install node [DEV ONLY; FIND DIFFERENT PROD ANSWER]
 nvm install node
 
 # Install Yarn
