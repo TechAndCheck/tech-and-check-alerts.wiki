@@ -1,5 +1,7 @@
 Record of the steps I took setting up the app to run on the dev EC2 instance.
 
+### Don't use these instructions for Production. [Use these.](https://github.com/TechAndCheck/tech-and-check-alerts/wiki/Production-Server-Setup)
+
 ```bash
 # Attach and mount a data directory at `/data`
 # Follow these instructions:
