@@ -5,7 +5,8 @@ cd ~
 sudo apt-get update
 
 # Mount bigger EBS as `/data`
-# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+# 1. DO ALL THESE THINGS: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+# 2. Then…
 sudo chown ubuntu: /data
 
 # Install Node 12, npm, and yarn
