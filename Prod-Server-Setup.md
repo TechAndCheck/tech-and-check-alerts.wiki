@@ -19,25 +19,26 @@ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/source
 sudo apt-get install yarn
 
 # Install Postgres
-# https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04
+# Reference: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04
 sudo apt-get install postgresql postgresql-contrib
 
-## Move to `/data`
-## https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-18-04
+## Move Postgres data store from local drive to `/data/postgresql`
+## Reference: https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-18-04
 sudo systemctl stop postgresql
 sudo rsync -av /var/lib/postgresql /data
 sudo mv /var/lib/postgresql/10/main /var/lib/postgresql/10/main.bak
 sudo vim /etc/postgresql/10/main/postgresql.conf
-### ↑ set `data_directory` to `/data/postgresql/10/main`
+### ↑ set `data_directory = '/data/postgresql/10/main'`
 ### TODO: replace that step ↑ with a sed
 sudo systemctl start postgresql
 sudo rm -Rf /var/lib/postgresql/10/main.bak
 
 ## Setup Postgres users/database
-sudo -u postgres createuser --interactive 
-### ↑ I went with `alertist` and n/n/n
+sudo -u postgres createuser --interactive
+### ↑ Choose a USERNAME; I went with n/n/n for the permissions questions
 sudo -u postgres psql
-### postgres=# \password alertist
+### postgres=# \password USERNAME
+### ↑ Generate secure password and store username/password in shared vault
 sudo -u postgres createdb alerts_production
 sudo -u postgres psql
 ### postgres=# GRANT ALL PRIVILEGES ON DATABASE alerts_production TO alertist;
