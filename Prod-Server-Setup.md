@@ -1,0 +1,70 @@
+Steps I took to setup the production server.
+
+```sh
+cd ~
+sudo apt-get update
+
+# Mount bigger EBS as `/data`
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+sudo chown ubuntu: /data
+
+# Install Node 12, npm, and yarn
+# https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-18-04
+curl -sL https://deb.nodesource.com/setup_12.x -o nodesource_setup.sh
+bash nodesource_setup.sh
+sudo apt-get install -y nodejs
+curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt-get install yarn
+
+# Install Postgres
+# https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04
+sudo apt-get install postgresql postgresql-contrib
+
+## Move to `/data`
+## https://www.digitalocean.com/community/tutorials/how-to-move-a-postgresql-data-directory-to-a-new-location-on-ubuntu-18-04
+sudo systemctl stop postgresql
+sudo rsync -av /var/lib/postgresql /data
+sudo mv /var/lib/postgresql/10/main /var/lib/postgresql/10/main.bak
+sudo vim /etc/postgresql/10/main/postgresql.conf
+### ↑ set `data_directory` to `/data/postgresql/10/main`
+### TODO: replace that step ↑ with a sed
+sudo systemctl start postgresql
+sudo rm -Rf /var/lib/postgresql/10/main.bak
+
+## Setup Postgres users/database
+sudo -u postgres createuser --interactive 
+### ↑ I went with `alertist` and n/n/n
+sudo -u postgres psql
+### postgres=# \password alertist
+sudo -u postgres createdb alerts_production
+sudo -u postgres psql
+### postgres=# GRANT ALL PRIVILEGES ON DATABASE alerts_production TO alertist;
+
+# Install/setup Redis
+# https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-18-04
+sudo apt-get install redis-server
+## Secure Redis
+sudo vim /etc/redis/redis.conf
+## ↑ change `supervised no` to `supervised systemd`
+sudo systemctl restart redis.service
+
+# Install pm2
+sudo npm install -g pm2
+
+# Get code
+mkdir /data/repos
+cd /data/repos
+git clone https://github.com/TechAndCheck/tech-and-check-alerts.git
+
+# Copy and fill up .env.example
+cd /data/repos/tech-and-check-alerts
+cp .env.example .env
+# Be sure to add `NODE_ENV=`
+
+# Install dependencies
+yarn install
+
+# Migrate
+yarn migrate
+```
