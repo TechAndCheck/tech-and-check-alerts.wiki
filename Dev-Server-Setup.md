@@ -54,7 +54,7 @@ sudo systemctl restart redis.service
 git clone git@github.com:TechAndCheck/tech-and-check-alerts.git
 cd tech-and-check-alerts/
 
-# Copy and fill up .env.example
+# Copy and fill up .env.template
 cp .env.template .env
 
 # Install dependencies
