@@ -55,7 +55,7 @@ git clone git@github.com:TechAndCheck/tech-and-check-alerts.git
 cd tech-and-check-alerts/
 
 # Copy and fill up .env.example
-cp .env.example .env
+cp .env.template .env
 
 # Install dependencies
 yarn install
