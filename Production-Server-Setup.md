@@ -61,9 +61,9 @@ mkdir /data/repos
 cd /data/repos
 git clone https://github.com/TechAndCheck/tech-and-check-alerts.git
 
-# Copy and fill up .env.example
+# Copy and fill up .env.template
 cd /data/repos/tech-and-check-alerts
-cp .env.example .env
+cp .env.template .env
 vim .env
 
 # Install dependencies
