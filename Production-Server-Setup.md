@@ -48,10 +48,25 @@ sudo -u postgres psql
 # Install/setup Redis
 # Reference: https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-18-04
 sudo apt-get install redis-server
-## Secure Redis
+mkdir /data/redis
+sudo chown redis: /data/redis
+## Secure and configure Redis
 sudo vim /etc/redis/redis.conf
-## ↑ change `supervised no` to `supervised systemd`
+### Security: Change `supervised no` to `supervised systemd`:
+### Config: Change `stop-writes-on-bgsave-error yes` to `stop-writes-on-bgsave-error no`
+### Config: Change `dir /var/lib/redis to `dir /data/redis`
+### Restart Redis:
 sudo systemctl restart redis.service
+## Configure system to allow overcommitting memory so Redis persistence doesn't explode
+## See https://stackoverflow.com/a/49839193
+sudo cp /etc/sysctl.conf /etc/sysctl.conf.bak
+sudo vim /etc/sysctl.conf
+### Add this block to the bottom and save (minus the `### ` at the beginning of each line):
+### ###################################################################
+### # Enable overcommitting for Redis persistence
+### # See: https://stackoverflow.com/a/49839193
+### vm.overcommit_memory = 1
+ 
 
 # Install pm2
 sudo npm install -g pm2
