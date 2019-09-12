@@ -66,7 +66,6 @@ sudo vim /etc/sysctl.conf
 ### # Enable overcommitting for Redis persistence
 ### # See: https://stackoverflow.com/a/49839193
 ### vm.overcommit_memory = 1
- 
 
 # Install pm2
 sudo npm install -g pm2
