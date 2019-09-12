@@ -85,4 +85,10 @@ yarn install
 
 # Migrate
 yarn migrate
+
+# Setup log directories
+## For now, symlink appropriate logs into `/data/logs`
+mkdir -p /data/logs/{app,pm2}
+ln -s /data/logs/app /data/repos/tech-and-check-alerts/logs
+ln -s /data/logs/pm2 ~/.pm2/logs
 ```
