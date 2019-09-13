@@ -50,6 +50,11 @@ sudo -u postgres psql
 sudo apt-get install redis-server
 mkdir /data/redis
 sudo chown redis: /data/redis
+## Give Redis system permission to write to that directory
+sudo vim /etc/systemd/system/redis.service
+### Config: Add `ReadWriteDirectories=-/data/redis` to `[Service]` section
+### Reload daemon
+sudo systemctl daemon-reload
 ## Secure and configure Redis
 sudo vim /etc/redis/redis.conf
 ### Security: Change `supervised no` to `supervised systemd`:
