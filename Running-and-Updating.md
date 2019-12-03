@@ -8,11 +8,7 @@ pm2 start "yarn start"
 
 To stop the app entirely:
 ```sh
-# Get ID of process
-pm2 list
-# Use that ID to stop
-pm2 stop {id}
-cd /path/to/app
+pm2 stop "yarn start"
 yarn queue:jobs:unschedule
 ```
 
