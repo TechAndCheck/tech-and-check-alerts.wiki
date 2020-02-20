@@ -96,4 +96,16 @@ yarn migrate
 mkdir -p /data/logs/{app,pm2}
 ln -s /data/logs/app /data/repos/tech-and-check-alerts/logs
 ln -s /data/logs/pm2 ~/.pm2/logs
+
+# Set up logrotate
+sudo vi /etc/logrotate.d/alerts
+
+Populate as follows:
+```
+/data/logs/*/*.log {
+        daily
+        missingok
+        rotate 5
+        compress
+}
 ```
