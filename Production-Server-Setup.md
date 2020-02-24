@@ -107,6 +107,5 @@ Populate as follows:
         daily
         missingok
         rotate 5
-        compress
 }
 ```
