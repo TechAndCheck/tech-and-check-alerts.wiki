@@ -106,7 +106,7 @@ sudo vi /etc/logrotate.d/alerts
 #         rotate 5
 #         compress
 #         postrotate
-#                 kill -s SIGUSR `cat /home/ubuntu/.pm2/pm2.pid`
+#                 kill -s SIGUSR2 `cat /home/ubuntu/.pm2/pm2.pid`
 #         endscript
 # }
 ```
