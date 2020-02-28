@@ -99,13 +99,14 @@ ln -s /data/logs/pm2 ~/.pm2/logs
 
 # Set up logrotate
 sudo vi /etc/logrotate.d/alerts
-```
-
-Populate as follows:
-```
-/data/logs/*/*.log {
-        daily
-        missingok
-        rotate 5
-}
+# Populate as follows (uncommented):
+# /data/logs/*/*.log {
+#         daily
+#         missingok
+#         rotate 5
+#         compress
+#         postrotate
+#                 kill -s SIGUSR `cat /home/ubuntu/.pm2/pm2.pid`
+#         endscript
+# }
 ```
